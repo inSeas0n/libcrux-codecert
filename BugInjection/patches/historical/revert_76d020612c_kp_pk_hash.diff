@@ -1,0 +1,17 @@
+diff --git a/libcrux-ml-kem/src/ind_cca/incremental/types.rs b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+--- a/libcrux-ml-kem/src/ind_cca/incremental/types.rs
++++ b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+@@ -601,12 +601,7 @@
+             return Err(Error::InvalidKeyPair);
+         }
+ 
+-        // Hash check (FIPS 203, 7.3): the hash in `pk1` must be the hash of
+-        // the public key. Both are public, so this does not need to be
+-        // constant time.
+-        if Hasher::H(&public_key::<PK_LEN>(&pk1.seed, &pk2.t_as_ntt)) != pk1.hash {
+-            return Err(Error::InvalidKeyPair);
+-        }
++        // Hash check intentionally reverted (commit 76d020612c bug reintroduction).
+ 
+         // SK
+         let implicit_rejection_value = [0u8; 32];

@@ -1,0 +1,19 @@
+diff --git a/libcrux-ml-kem/src/ind_cca/incremental/types.rs b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+--- a/libcrux-ml-kem/src/ind_cca/incremental/types.rs
++++ b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+@@ -334,13 +334,8 @@
+ 
+         // Check both before failing, so that the code does not branch on which
+         // of them is out of range.
+-        let r_len = vec_len_bytes::<K, Vector>();
+-        let e2_len = PolynomialRingElement::<Vector>::num_bytes();
+-        let r_valid = i16s_in_range(&bytes[..r_len], -FIELD_ELEMENT_BOUND, FIELD_ELEMENT_BOUND);
+-        let e2_valid = i16s_in_range(&bytes[r_len..r_len + e2_len], -ETA2, ETA2);
+-        if !(r_valid & e2_valid) {
+-            return Err(Error::InvalidState);
+-        }
++        let _r_len = vec_len_bytes::<K, Vector>();
++        let _e2_len = PolynomialRingElement::<Vector>::num_bytes();
+ 
+         // Deserialize into r_as_ntt directly to avoid some intermediate copies
+         // This doesn't guarantee that there are no copies for error2 or

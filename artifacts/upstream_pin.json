@@ -1,0 +1,32 @@
+{
+  "schema_version": "libcrux-codecert-upstream-pin-v1",
+  "upstream_repo": "https://github.com/cryspen/libcrux",
+  "crate_name": "libcrux-ml-kem",
+  "crate_version": "0.0.13",
+  "upstream_commit": "ba253df469d83ff57f7bf2b94a17547fbb49f862",
+  "upstream_commit_date": "2026-12-17T19:39:13+01:00",
+  "upstream_license": "Apache-2.0",
+  "pinned_utc": "2026-12-19T23:13:08Z",
+  "core_source_sha256": {
+    "libcrux-ml-kem/Cargo.toml": "71e8fc3b9ce1161e28d562a7a8fcad04f90819da2a70dfef23fee21f76a589ba",
+    "libcrux-ml-kem/src/lib.rs": "58a845f31c501d9a94abd65a824fdf4e5acf949a9f3ee3ed4566494713572180",
+    "libcrux-ml-kem/src/constants.rs": "b932c21c222fac46db2bebf273b8353d749dfbbd7de746892005719e9fca8cd3",
+    "libcrux-ml-kem/src/constant_time_ops.rs": "edaf5978c777aab0b868ddbf905de9183f4399202f65a9d07215a3f3e7746352",
+    "libcrux-ml-kem/src/vector/traits.rs": "657fee4e089479185e83f0fd47d3d7b319d783f2f55a206e50b0505047c8051d",
+    "libcrux-ml-kem/src/vector/portable/arithmetic.rs": "8fc43beb2fb168598d4f9683bfceb3a69b8170b2218e35838d8b9611a11e3c2a",
+    "libcrux-ml-kem/src/vector/portable/compress.rs": "bb9fa09c98b2a0d365f916db70588710369a5bced446f42b0756e134560d5252",
+    "libcrux-ml-kem/src/vector/portable/ntt.rs": "16fcfe0c134e6d24966a6e074d144ec81ecb8c267373157ce6cf3dc32b0229a4",
+    "libcrux-ml-kem/src/vector/portable/serialize.rs": "5a855fc5a654aa780670205df4fdfa61b576075c2dabfca6303238fb97a53c6d",
+    "libcrux-ml-kem/src/vector/portable/sampling.rs": "a8d0280d9b2f9cbb9e0a02323fa27fabb281e511a77590e0758c04fe77d387f9",
+    "libcrux-ml-kem/src/ntt.rs": "b7bc84837f70d37f9e500bfe63705a7ab39ac3afcd6b24b3fbefa5511f68bc31",
+    "libcrux-ml-kem/src/invert_ntt.rs": "a82c5afc587142dcb03a620814348263a10843769c389125076250531ff36e05",
+    "libcrux-ml-kem/src/polynomial.rs": "ba88697774f061bd59a0c3b3f93aa4b977e4c514e1c6c11f7decd8e0eecdd019",
+    "libcrux-ml-kem/src/serialize.rs": "d1043d9ae8104b13c1f7616e409bdcb891c3de98f189457af06dc5316d0cffe3",
+    "libcrux-ml-kem/src/sampling.rs": "f0990fb1c419245f61686ebb35db0507f859210e8c107d06074158f7b5cb8bec",
+    "libcrux-ml-kem/src/matrix.rs": "848f509e7475952d22a34076c3f7ad6509e6dfdc7fd5a7daa422432755d4fd88",
+    "libcrux-ml-kem/src/ind_cca.rs": "7ae2091ee15e32d7e613d1e6e244574a3b9c6369423ccc09ed54014fb493ed3b",
+    "libcrux-ml-kem/src/ind_cca/incremental/types.rs": "b0325805c1564209ccb18afe0da56c7367c55392ae1df800656c6658e6949596",
+    "libcrux-ml-kem/src/vector/avx2/arithmetic.rs": "07b43cc0fb8b3721e2ee763902514256ffdcb915ebc6af6d6c23d63ae5379f73",
+    "libcrux-ml-kem/src/vector/avx2/compress.rs": "d565cb05465e4f953f88264459cd347206f57ddda10a507e786b8657b649c72c"
+  }
+}

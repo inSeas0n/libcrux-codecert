@@ -1,0 +1,11 @@
+[workspace]
+
+[package]
+name = "libcrux-codecert-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Zero-unsafe (#![forbid(unsafe_code)]) differential conformance and BugInjection regression harness for cryspen/libcrux ML-KEM."
+
+[dependencies]
+libcrux-ml-kem = { path = "../third_party/libcrux/libcrux-ml-kem", default-features = false, features = ["mlkem512", "mlkem768", "mlkem1024", "std", "incremental"] }

@@ -1,0 +1,16 @@
+{
+  "bug_id": "libcrux-hist-76d020612c-kp-pk-hash",
+  "category": "Historical",
+  "upstream_commit": "76d020612c",
+  "computed_pk_hash_prefix": [
+    1
+  ],
+  "tampered_stored_pk_hash_prefix": [
+    2
+  ],
+  "expected_behavior": "Err(Error::InvalidKeyPair)",
+  "mutant_behavior": "Ok(KeyPair) accepting mismatched pk1.hash",
+  "witness_token": "WITNESS_INCREMENTAL_UNCHECKED_PK_HASH",
+  "patch": "BugInjection/patches/historical/revert_76d020612c_kp_pk_hash.diff",
+  "patch_sha256": "6c5f1c868325fe880782ce216e89f7485b40e447b297ac1d8e2139c9b9b8bd2b"
+}

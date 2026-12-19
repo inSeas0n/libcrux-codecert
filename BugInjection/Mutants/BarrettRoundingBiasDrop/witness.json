@@ -1,0 +1,12 @@
+{
+  "bug_id": "libcrux-mut-barrett-rounding-bias",
+  "category": "Mutants",
+  "witness_v": -3329,
+  "clean_result": 0,
+  "mutant_quotient": -2,
+  "mutant_result": 3329,
+  "bound_limit": 3328,
+  "witness_token": "WITNESS_BARRETT_ROUNDING_BIAS",
+  "patch": "BugInjection/patches/mutants/mutant_barrett_rounding_bias.diff",
+  "patch_sha256": "40ce571b9fa00f37ef019dac83be3905ebf4d467672e01e4df651e5cb3704ade"
+}

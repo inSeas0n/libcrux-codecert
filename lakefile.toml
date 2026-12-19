@@ -1,0 +1,17 @@
+name = "LibcruxCodeCert"
+version = "1.0.0"
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+defaultTargets = [
+  "LibcruxCodeCert",
+  "BugInjection",
+  "Challenge"
+]
+
+[[lean_lib]]
+name = "LibcruxCodeCert"
+
+[[lean_lib]]
+name = "BugInjection"
+
+[[lean_lib]]
+name = "Challenge"

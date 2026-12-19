@@ -1,0 +1,163 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 9,
+  "passed_cases": 9,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "libcrux-hist-ed223354be-pk2-non-canonical",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.343,
+      "matched_tokens": [
+        "WITNESS_INCREMENTAL_PK2_NON_CANONICAL"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_INCREMENTAL_PK2_NON_CANONICAL']",
+      "stdout_tail": "_pk2_non_canonical' (43428) panicked at tests\\differential_and_bugs.rs:31:13:\nassertion `left == right` failed: WITNESS_INCREMENTAL_PK2_NON_CANONICAL: encapsulate2 accepted non-canonical pk2 c0=3329\n  left: None\n right: Some(InvalidPublicKey)\n\n\nfailures:\n    test_bug_h1_incremental_pk2_non_canonical\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s",
+      "stderr_tail": "g: `libcrux-ml-kem` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.97s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/94550f2465dc01e0\\out\\differential_and_bugs-94550f2465dc01e0.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-hist-ed223354be-state-bounds",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.462,
+      "matched_tokens": [
+        "WITNESS_INCREMENTAL_STATE_OUT_OF_RANGE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_INCREMENTAL_STATE_OUT_OF_RANGE']",
+      "stdout_tail": "ncremental_state_out_of_range' (38328) panicked at tests\\differential_and_bugs.rs:31:13:\nassertion `left == right` failed: WITNESS_INCREMENTAL_STATE_OUT_OF_RANGE: encapsulate2 accepted r_as_ntt[0]=3329\n  left: None\n right: Some(InvalidState)\n\n\nfailures:\n    test_bug_h2_incremental_state_out_of_range\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s",
+      "stderr_tail": "g: `libcrux-ml-kem` (lib) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.97s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/ffed16a38b788e0e\\out\\differential_and_bugs-ffed16a38b788e0e.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-hist-76d020612c-kp-pk-hash",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.708,
+      "matched_tokens": [
+        "WITNESS_INCREMENTAL_UNCHECKED_PK_HASH"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_INCREMENTAL_UNCHECKED_PK_HASH']",
+      "stdout_tail": "ked_pk_hash' (18416) panicked at tests\\differential_and_bugs.rs:31:13:\nassertion `left == right` failed: WITNESS_INCREMENTAL_UNCHECKED_PK_HASH: decapsulate_incremental_key accepted mismatched pk1.hash\n  left: None\n right: Some(InvalidKeyPair)\n\n\nfailures:\n    test_bug_h3_incremental_unchecked_pk_hash\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s",
+      "stderr_tail": "cve_es94degd\\case_2\\libcrux-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.20s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/b066d24fc20d6841\\out\\differential_and_bugs-b066d24fc20d6841.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-barrett-rounding-bias",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.976,
+      "matched_tokens": [
+        "WITNESS_BARRETT_ROUNDING_BIAS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_BARRETT_ROUNDING_BIAS']",
+      "stdout_tail": " `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'test_bug_m1_barrett_rounding_bias' (24228) panicked at tests\\differential_and_bugs.rs:31:13:\nWITNESS_BARRETT_ROUNDING_BIAS: non-canonical sk coeff 3329 >= 3329 at poly=2, idx=92\n\n\nfailures:\n    test_bug_m1_barrett_rounding_bias\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s",
+      "stderr_tail": "lib -p libcrux-ml-kem` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.26s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/e73a461395caf315\\out\\differential_and_bugs-e73a461395caf315.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-montgomery-negated-qinv",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.614,
+      "matched_tokens": [
+        "WITNESS_MONTGOMERY_NEGATED_QINV"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_MONTGOMERY_NEGATED_QINV']",
+      "stdout_tail": "62, 174, 212, 59, 15, 147, 8, 105, 83, 0, 231, 95, 163, 26, 122, 26, 229, 213, 111, 101, 112, 102]\n right: [121, 213, 95, 40, 54, 184, 44, 83, 21, 15, 207, 209, 27, 67, 132, 242, 174, 33, 44, 53, 150, 87, 80, 246, 97, 214, 17, 97, 6, 149, 109, 196]\n\n\nfailures:\n    test_bug_m2_montgomery_negated_qinv\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s",
+      "stderr_tail": "lib -p libcrux-ml-kem` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.88s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/f2ea3c0ba388285a\\out\\differential_and_bugs-f2ea3c0ba388285a.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-compress-rounding-off-by-one",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 20.873,
+      "matched_tokens": [
+        "WITNESS_COMPRESS_ROUNDING_OFF_BY_ONE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_COMPRESS_ROUNDING_OFF_BY_ONE']",
+      "stdout_tail": "d at tests\\differential_and_bugs.rs:31:13:\nassertion `left == right` failed: WITNESS_COMPRESS_ROUNDING_OFF_BY_ONE: portable ML-KEM-768 Compress_d digest diverged (got 0x438acadc5312c343)\n  left: 4866925394962596675\n right: 13028695761888447287\n\n\nfailures:\n    test_bug_m3_compress_rounding_off_by_one\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.07s",
+      "stderr_tail": "cve_es94degd\\case_5\\libcrux-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.16s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/c2a73d2db691f5fd\\out\\differential_and_bugs-c2a73d2db691f5fd.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-decompress-drop-rounding",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 20.095,
+      "matched_tokens": [
+        "WITNESS_DECOMPRESS_DROP_ROUNDING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_DECOMPRESS_DROP_ROUNDING']",
+      "stdout_tail": ", 234, 50, 55, 84, 249, 54, 117, 25, 204, 203, 22, 209, 24, 42, 231, 28, 149, 243, 248, 179]\n right: [156, 243, 57, 16, 203, 63, 183, 38, 169, 160, 246, 13, 112, 64, 95, 31, 105, 108, 179, 175, 21, 202, 25, 204, 20, 249, 35, 118, 138, 160, 6, 180]\n\n\nfailures:\n    test_bug_m4_decompress_drop_rounding\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s",
+      "stderr_tail": "cve_es94degd\\case_6\\libcrux-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.32s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/de31996d4d0c7b0c\\out\\differential_and_bugs-de31996d4d0c7b0c.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-ct-select-inverted-mask",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 19.349,
+      "matched_tokens": [
+        "WITNESS_CT_SELECT_INVERTED_MASK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_CT_SELECT_INVERTED_MASK']",
+      "stdout_tail": "16, 39, 160, 188, 184, 244, 106, 130, 1, 118, 192, 128, 215, 189, 88, 204, 214, 7, 188, 97, 240]\n right: [58, 3, 41, 9, 158, 250, 149, 129, 230, 234, 255, 73, 64, 15, 62, 164, 162, 243, 6, 46, 199, 48, 35, 122, 113, 179, 166, 19, 242, 80, 115, 238]\n\n\nfailures:\n    test_bug_m5_ct_select_inverted_mask\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.01s",
+      "stderr_tail": "cve_es94degd\\case_7\\libcrux-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.74s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/2061551a6c252ef1\\out\\differential_and_bugs-2061551a6c252ef1.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    },
+    {
+      "case_id": "libcrux-mut-validate-pk-skip-cond-sub",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "duration_sec": 18.344,
+      "matched_tokens": [
+        "WITNESS_VALIDATE_PK_SKIP_COND_SUB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_VALIDATE_PK_SKIP_COND_SUB']",
+      "stdout_tail": "` environment variable to display a backtrace\n\nthread 'test_bug_m6_validate_pk_skip_cond_sub' (24412) panicked at tests\\differential_and_bugs.rs:31:13:\nWITNESS_VALIDATE_PK_SKIP_COND_SUB: validate_public_key accepted non-canonical coefficient 3329\n\n\nfailures:\n    test_bug_m6_validate_pk_skip_cond_sub\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s",
+      "stderr_tail": "cve_es94degd\\case_8\\libcrux-codecert\\harness)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.78s\n     Running tests\\differential_and_bugs.rs (<TempDir>\\cargo_target\\debug\\build\\libcrux-codecert-harness/a29f0bcf1732d434\\out\\differential_and_bugs-a29f0bcf1732d434.exe)\nerror: test failed, to rerun pass `--test differential_and_bugs`"
+    }
+  ],
+  "generated_utc": "2026-12-19T22:57:29Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

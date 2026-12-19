@@ -1,0 +1,209 @@
+{
+  "schema_version": "libcrux-codecert-conference-deposit-summary-v1",
+  "campaign_id": "libcrux-codecert",
+  "lean_lemmas_deposited": 36,
+  "exact_test_receipts_deposited": 1,
+  "total_deposited": 37,
+  "negative_controls": {
+    "prose_unverified": {
+      "exit_code": 1,
+      "verdict": "REJECT_UNVERIFIED_CLAIM",
+      "reason": "unsupported receipt.kind 'prose_claim'; expected one of ['exact_test_pass', 'lean_kernel', 'z3_unsat']"
+    },
+    "lean_with_sorry": {
+      "exit_code": 1,
+      "verdict": "REJECT_UNVERIFIED_CLAIM",
+      "reason": "lean_kernel receipt requires exact integer sorry_count == 0"
+    }
+  },
+  "digest_bytes": 3515,
+  "digest_max_bytes": 6144,
+  "deposited_entries": [
+    {
+      "title": "LibcruxCodeCert.Proofs.barrett_reduce_sound",
+      "entry_id": "vnb_95c4cbfb4e75bfa1b913a5d0",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.barrett_overflow_cliff_at_31626",
+      "entry_id": "vnb_e2e34a8e3a2705336d6744ac",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.montgomery_exact_identity",
+      "entry_id": "vnb_ae348d52be84bae340282166",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.montgomery_reduce_sound",
+      "entry_id": "vnb_4002945c7feb15c24c015ccf",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.montgomery_multiply_fe_by_fer_sound",
+      "entry_id": "vnb_e6106e398a9b77bb7bba3b8c",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.unsigned_rep_and_cond_sub_sound",
+      "entry_id": "vnb_d39dcac9465ef18785f9cf97",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.montgomery_domain_constants_sound",
+      "entry_id": "vnb_3a93fac7e95e147f50b757e8",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.compress_message_coefficient_exact",
+      "entry_id": "vnb_7e8fcc6446f6563da86de118",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.compress_sound",
+      "entry_id": "vnb_b9c85efb31200d20b10c4e35",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.decompress_sound",
+      "entry_id": "vnb_59aabccbddcf74ed23da5955",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.compress_decompress_roundtrip_and_distortion",
+      "entry_id": "vnb_7c48e17a41bbc3ab96bbde53",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.pqsieve_mlkem_lwe_norm_bridge",
+      "entry_id": "vnb_7763388f908a38414303feb1",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.zetas_table_exact_and_bounded",
+      "entry_id": "vnb_5bc4f121760ba41a8452976a",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.inv_ntt_butterfly_sound",
+      "entry_id": "vnb_63f72ff821707f8dc95590a9",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.ntt_multiply_binomials_sound",
+      "entry_id": "vnb_95e7910f31e080f32d8c0a1e",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.ntt_7layer_bounds_sound",
+      "entry_id": "vnb_72d26f2a5b2a64b2a4462058",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.ntt_core_sound",
+      "entry_id": "vnb_fa97e2181efcd7bd9c635080",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.serialize12_deserialize12_bijection",
+      "entry_id": "vnb_0f53c2b9c7d75a116a403a64",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.validate_pk_modulus_check_sound",
+      "entry_id": "vnb_cff1ae916879919f2bb360f9",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.rej_sample_triple_sound",
+      "entry_id": "vnb_8c15ce1e3e22c4512f2da6d8",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.ct_inz_sound",
+      "entry_id": "vnb_a17081a57e2ac24ad405b09c",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.ct_compare_select_sound",
+      "entry_id": "vnb_47af5c1b10c0ea32d4fa6e06",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "LibcruxCodeCert.Proofs.incremental_guard_sound",
+      "entry_id": "vnb_67ca74a0c241bc43d730a63f",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Historical.IncrementalPk2NonCanonical.disproof",
+      "entry_id": "vnb_ff160521aee6adde44c1abc0",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Historical.IncrementalStateOutOfRange.disproof",
+      "entry_id": "vnb_01551d5fe88669dea081b0a1",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Historical.IncrementalUncheckedPkHash.disproof",
+      "entry_id": "vnb_8f253f9629a3394f85bc62ea",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.BarrettRoundingBiasDrop.disproof",
+      "entry_id": "vnb_b4dfbdc8b75c2b3f0f028486",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.MontgomeryNegatedQInv.disproof",
+      "entry_id": "vnb_461518e56336a062c7a14752",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.MontgomeryNegatedQInv.disproof_ntt",
+      "entry_id": "vnb_b0abc7c739f4389502586e79",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.CompressRoundingOffByOne.disproof",
+      "entry_id": "vnb_b9f0d2fb44ef7d05dd3aa825",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.DecompressDropHalfRounding.disproof",
+      "entry_id": "vnb_1151445d7e771554321f4d7c",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.CtSelectInvertedMask.disproof",
+      "entry_id": "vnb_75ac366bb89888ac449d8a03",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.ValidatePkSkipCondSub.disproof",
+      "entry_id": "vnb_87dc8ebefedbf2caa71a2202",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Mutants.ValidatePkSkipCondSub.disproof_cond_sub",
+      "entry_id": "vnb_a777100462d84aecb6370cbe",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Proofs.all_historical_disproofs",
+      "entry_id": "vnb_89aa207c0f56a49982d159ec",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "BugInjection.Proofs.all_mutant_disproofs",
+      "entry_id": "vnb_7e1e71c79789141633bda8a2",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    },
+    {
+      "title": "cve_reintro_9_of_9_caught_isolated",
+      "entry_id": "vnb_f4912a099f3a6bfe4d1f9116",
+      "verdict": "ACCEPTED_VERIFIED_CLAIM"
+    }
+  ],
+  "raw_rc_digest_bytes": 6061
+}

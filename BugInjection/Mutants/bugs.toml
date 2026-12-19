@@ -1,0 +1,84 @@
+# Registry of Mutants `cryspen/libcrux` ML-KEM bugs (`BugInjection/Mutants/README.md`).
+# Modeled on `google-deepmind/code-verification` `BugInjection/*/bugs.toml`.
+
+[base]
+libcrux_repo = "https://github.com/cryspen/libcrux"
+libcrux_commit = "ba253df469d83ff57f7bf2b94a17547fbb49f862"
+
+[[bug]]
+id = "libcrux-mut-barrett-rounding-bias"
+folder = "BarrettRoundingBiasDrop"
+title = "Dropping +(BARRETT_R >> 1) in barrett_reduce_element yields out-of-range +3329 on v = -3329"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/vector/portable/arithmetic.rs:264"
+patch = "BugInjection/patches/mutants/mutant_barrett_rounding_bias.diff"
+patch_sha256 = "40ce571b9fa00f37ef019dac83be3905ebf4d467672e01e4df651e5cb3704ade"
+disproof_theorem = "BugInjection.Mutants.BarrettRoundingBiasDrop.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.BarrettRoundingBiasDrop.nonvacuous"
+witness = "BarrettRoundingBiasDrop/witness.json"
+
+[[bug]]
+id = "libcrux-mut-montgomery-negated-qinv"
+folder = "MontgomeryNegatedQInv"
+title = "Replacing q^{-1} mod 2^16 = 62209 with negated 3327 breaks Montgomery reduction and NTT algebra"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/vector/portable/arithmetic.rs:366"
+patch = "BugInjection/patches/mutants/mutant_montgomery_negated_qinv.diff"
+patch_sha256 = "17fa00abc5cb182b4178a64e08074252e4e20512a0b8b9ddf37f836503eff98a"
+disproof_theorem = "BugInjection.Mutants.MontgomeryNegatedQInv.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.MontgomeryNegatedQInv.nonvacuous"
+witness = "MontgomeryNegatedQInv/witness.json"
+
+[[bug]]
+id = "libcrux-mut-compress-rounding-off-by-one"
+folder = "CompressRoundingOffByOne"
+title = "Mutating +1664 to +1665 in compress_ciphertext_coefficient fails on unique 1-in-3329 witness fe=104 (d=4)"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/vector/portable/compress.rs:124"
+patch = "BugInjection/patches/mutants/mutant_compress_rounding_off_by_one.diff"
+patch_sha256 = "f4bd70788e7dd0051c6538833823586a6bcfd703b33f70888f497470e14277fb"
+disproof_theorem = "BugInjection.Mutants.CompressRoundingOffByOne.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.CompressRoundingOffByOne.nonvacuous"
+witness = "CompressRoundingOffByOne/witness.json"
+
+[[bug]]
+id = "libcrux-mut-decompress-drop-rounding"
+folder = "DecompressDropHalfRounding"
+title = "Dropping +(1 << COEFFICIENT_BITS) in decompress_ciphertext_coefficient turns FIPS 203 rounding into truncation"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/vector/portable/compress.rs:349"
+patch = "BugInjection/patches/mutants/mutant_decompress_drop_rounding.diff"
+patch_sha256 = "cca782a455d55eaf6463fd4fa521383a0c30ceece1ead7c50b99e1c8821aafea"
+disproof_theorem = "BugInjection.Mutants.DecompressDropHalfRounding.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.DecompressDropHalfRounding.nonvacuous"
+witness = "DecompressDropHalfRounding/witness.json"
+
+[[bug]]
+id = "libcrux-mut-ct-select-inverted-mask"
+folder = "CtSelectInvertedMask"
+title = "Inverting bitwise mask in select_ct returns rejection secret on valid ciphertexts and leaks secret on invalid ones"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/constant_time_ops.rs:176"
+patch = "BugInjection/patches/mutants/mutant_ct_select_inverted_mask.diff"
+patch_sha256 = "ee10585d654a091fbbb5373d1384eb25fb77577fd2588c1517c205c47099fb0c"
+disproof_theorem = "BugInjection.Mutants.CtSelectInvertedMask.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.CtSelectInvertedMask.nonvacuous"
+witness = "CtSelectInvertedMask/witness.json"
+
+[[bug]]
+id = "libcrux-mut-validate-pk-skip-cond-sub"
+folder = "ValidatePkSkipCondSub"
+title = "Skipping cond_subtract_3329 in deserialize_to_reduced_ring_element defeats FIPS 203 §7.2 validate_public_key"
+upstream_commit = "synthetic-mutant-on-ba253df469"
+direction = "mutant_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/serialize.rs:138"
+patch = "BugInjection/patches/mutants/mutant_validate_pk_skip_cond_sub.diff"
+patch_sha256 = "1dd1186ae2b62e5bc1c796960cf1d508a21629b9ade3b43af12465644384b1e0"
+disproof_theorem = "BugInjection.Mutants.ValidatePkSkipCondSub.disproof"
+nonvacuity_theorem = "BugInjection.Mutants.ValidatePkSkipCondSub.nonvacuous"
+witness = "ValidatePkSkipCondSub/witness.json"

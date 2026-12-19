@@ -1,0 +1,91 @@
+{
+  "schema_version": "libcrux-codecert-citation-audit-v1",
+  "ok": true,
+  "verdict": "PASS_ALL_CITATIONS_VERIFIED",
+  "document": "docs/REPORT.md",
+  "total_references": 6,
+  "verified_count": 6,
+  "fabricated_count": 0,
+  "unresolved_count": 0,
+  "citations": [
+    {
+      "ref_id": "ref-1",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "doi": "10.6028/nist.fips.203",
+      "openalex_id": "W4401459825",
+      "matched_source": "web_search",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://doi.org/10.6028/NIST.FIPS.203"
+      ]
+    },
+    {
+      "ref_id": "ref-2",
+      "title": "CRYSTALS - Kyber: A CCA-Secure Module-Lattice-Based KEM",
+      "doi": "10.1109/eurosp.2018.00032",
+      "openalex_id": "W2866028610",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://openalex.org/W2866028610"
+      ]
+    },
+    {
+      "ref_id": "ref-3",
+      "title": "hax: Verifying Security-Critical Rust Software Using Multiple Provers",
+      "doi": "10.1007/978-3-031-86695-1_7",
+      "openalex_id": "W4409988442",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://openalex.org/W4409988442"
+      ]
+    },
+    {
+      "ref_id": "ref-4",
+      "title": "A Modular Analysis of the Fujisaki-Okamoto Transformation",
+      "doi": "10.1007/978-3-319-70500-2_12",
+      "openalex_id": "W2740966734",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://openalex.org/W2740966734"
+      ]
+    },
+    {
+      "ref_id": "ref-5",
+      "title": "Modular Multiplication Without Trial Division",
+      "doi": "10.1090/s0025-5718-1985-0777282-x",
+      "openalex_id": "W2004814164",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://openalex.org/W2004814164"
+      ]
+    },
+    {
+      "ref_id": "ref-6",
+      "title": "Implementing the Rivest Shamir and Adleman Public Key Encryption Algorithm on a Standard Digital Signal Processor",
+      "doi": "10.1007/3-540-47721-7_24",
+      "openalex_id": "W1498685334",
+      "matched_source": "openalex",
+      "status": "verified",
+      "verified": true,
+      "fabricated": false,
+      "source_urls": [
+        "https://openalex.org/W1498685334"
+      ]
+    }
+  ]
+}

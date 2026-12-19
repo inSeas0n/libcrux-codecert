@@ -1,0 +1,11 @@
+/.lake/
+/third_party/
+/harness/target/
+/target/
+/__pycache__/
+/.pytest_cache/
+/.ruff_cache/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

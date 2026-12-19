@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/vector/portable/compress.rs b/libcrux-ml-kem/src/vector/portable/compress.rs
+--- a/libcrux-ml-kem/src/vector/portable/compress.rs
++++ b/libcrux-ml-kem/src/vector/portable/compress.rs
+@@ -121,7 +121,7 @@
+     // This has to be constant time due to:
+     // https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/ldX0ThYJuBo/m/ovODsdY7AwAJ
+     let mut compressed = (fe.as_u64()) << coefficient_bits;
+-    compressed += 1664 as u64;
++    compressed += 1665 as u64;
+ 
+     compressed *= 10_321_340;
+     compressed >>= 35;

@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/serialize.rs b/libcrux-ml-kem/src/serialize.rs
+--- a/libcrux-ml-kem/src/serialize.rs
++++ b/libcrux-ml-kem/src/serialize.rs
+@@ -135,7 +135,7 @@
+     cloop! {
+         for (i, bytes) in serialized.chunks_exact(24).enumerate() {
+             let coefficient = Vector::deserialize_12(bytes);
+-            re.coefficients[i] = Vector::cond_subtract_3329(coefficient);
++            re.coefficients[i] = coefficient;
+         }
+     }
+     re

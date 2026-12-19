@@ -1,0 +1,13 @@
+diff --git a/libcrux-ml-kem/src/ind_cca/incremental/types.rs b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+--- a/libcrux-ml-kem/src/ind_cca/incremental/types.rs
++++ b/libcrux-ml-kem/src/ind_cca/incremental/types.rs
+@@ -417,9 +417,6 @@
+ 
+         let mut t_as_ntt = [0u8; LEN];
+         t_as_ntt.copy_from_slice(&value[0..LEN]);
+-        if !coefficients_below_q(&t_as_ntt) {
+-            return Err(Error::InvalidPublicKey);
+-        }
+         Ok(Self { t_as_ntt })
+     }
+ }

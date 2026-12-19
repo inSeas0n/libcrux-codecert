@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/vector/portable/arithmetic.rs b/libcrux-ml-kem/src/vector/portable/arithmetic.rs
+--- a/libcrux-ml-kem/src/vector/portable/arithmetic.rs
++++ b/libcrux-ml-kem/src/vector/portable/arithmetic.rs
+@@ -363,7 +363,7 @@
+     #[cfg(hax)]
+     let _ = MONTGOMERY_R;
+ 
+-    let k = (value.as_i16()).as_i32() * (INVERSE_OF_MODULUS_MOD_MONTGOMERY_R.classify().as_i32());
++    let k = (value.as_i16()).as_i32() * (3327u32.classify().as_i32());
+ 
+     #[cfg(hax)]
+     hax_lib::fstar!(

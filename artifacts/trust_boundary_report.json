@@ -1,0 +1,470 @@
+{
+  "schema_version": "libcrux-codecert-trust-boundary-v1",
+  "verdict": "PASS_TRUST_BOUNDARY",
+  "ok": true,
+  "violations": [],
+  "max_unverified_ratio": 0.05,
+  "beta_audit": 0.034172,
+  "beta_audit_percent": 3.4172,
+  "combined_tier1_tier2_ratio": 0.15757,
+  "combined_tier1_tier2_percent": 15.757,
+  "counts": {
+    "total_code_loc": 2107,
+    "verified_lean_loc": 1667,
+    "disjoint_proof_lean_loc": 1407,
+    "safe_rust_loc": 368,
+    "boundary_loc": 72,
+    "tier1_security_spec_loc": 72,
+    "rust_unsafe_loc": 0,
+    "lean_forbidden_loc": 0,
+    "c_ffi_loc": 0,
+    "tier2_model_loc": 260,
+    "combined_tier1_tier2_loc": 332,
+    "files_scanned": 47
+  },
+  "packet_utf8_bytes": 2588,
+  "packet_max_bytes": 8192,
+  "boundary_items": [
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 24,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def BarrettReduceSound (fn : Int \u2192 BarrettTrace) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 31,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def MontgomeryReduceSound (fn : Int \u2192 Int) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 40,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def UnsignedRepSound (toUns condSub : Int \u2192 Int) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 48,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def CompressSound (cmpMsg : Nat \u2192 Nat) (cmpCt : Nat \u2192 Nat \u2192 Nat) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 55,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def DecompressSound (dec1 : Nat \u2192 Nat) (decCt : Nat \u2192 Nat \u2192 Nat) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 63,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def NttCoreSound (fwd inv : Int \u2192 Int \u2192 Int \u2192 Int \u00d7 Int)"
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 84,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def PkModulusCheckSound (valPk : Nat \u2192 Nat \u2192 Nat \u2192 Bool) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 91,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def CtFoSelectSound (sel : List UInt8 \u2192 List UInt8 \u2192 List UInt8 \u2192 List UInt8 \u2192 List UInt8) : Prop :="
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "line": 100,
+      "category": "tier1_security_spec",
+      "severity": "AUDIT_TIER1",
+      "snippet": "def IncrementalGuardSound (valKp : IncrementalKeyPairInput \u2192 Bool)"
+    }
+  ],
+  "per_file": [
+    {
+      "file": "BugInjection.lean",
+      "language": "lean",
+      "code_loc": 1,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "Challenge.lean",
+      "language": "lean",
+      "code_loc": 312,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert.lean",
+      "language": "lean",
+      "code_loc": 2,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/All.lean",
+      "language": "lean",
+      "code_loc": 3,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Framework.lean",
+      "language": "lean",
+      "code_loc": 14,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalPk2NonCanonical/Disproof.lean",
+      "language": "lean",
+      "code_loc": 13,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalPk2NonCanonical/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 17,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalPk2NonCanonical/Witness.lean",
+      "language": "lean",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalStateOutOfRange/Disproof.lean",
+      "language": "lean",
+      "code_loc": 13,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalStateOutOfRange/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 14,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalStateOutOfRange/Witness.lean",
+      "language": "lean",
+      "code_loc": 7,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalUncheckedPkHash/Disproof.lean",
+      "language": "lean",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalUncheckedPkHash/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 17,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Historical/IncrementalUncheckedPkHash/Witness.lean",
+      "language": "lean",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/BarrettRoundingBiasDrop/Disproof.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/BarrettRoundingBiasDrop/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/BarrettRoundingBiasDrop/Witness.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CompressRoundingOffByOne/Disproof.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CompressRoundingOffByOne/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CompressRoundingOffByOne/Witness.lean",
+      "language": "lean",
+      "code_loc": 12,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CtSelectInvertedMask/Disproof.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CtSelectInvertedMask/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/CtSelectInvertedMask/Witness.lean",
+      "language": "lean",
+      "code_loc": 13,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/DecompressDropHalfRounding/Disproof.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/DecompressDropHalfRounding/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 10,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/DecompressDropHalfRounding/Witness.lean",
+      "language": "lean",
+      "code_loc": 8,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/MontgomeryNegatedQInv/Disproof.lean",
+      "language": "lean",
+      "code_loc": 20,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/MontgomeryNegatedQInv/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 11,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/MontgomeryNegatedQInv/Witness.lean",
+      "language": "lean",
+      "code_loc": 15,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/ValidatePkSkipCondSub/Disproof.lean",
+      "language": "lean",
+      "code_loc": 16,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/ValidatePkSkipCondSub/NonVacuity.lean",
+      "language": "lean",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Mutants/ValidatePkSkipCondSub/Witness.lean",
+      "language": "lean",
+      "code_loc": 9,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Proofs/HistoricalDisproofs.lean",
+      "language": "lean",
+      "code_loc": 13,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "BugInjection/Proofs/MutantDisproofs.lean",
+      "language": "lean",
+      "code_loc": 26,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Theorems.lean",
+      "language": "lean",
+      "code_loc": 4,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Proofs/ArithmeticProofs.lean",
+      "language": "lean",
+      "code_loc": 159,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Proofs/CompressProofs.lean",
+      "language": "lean",
+      "code_loc": 109,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Proofs/NttProofs.lean",
+      "language": "lean",
+      "code_loc": 158,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean",
+      "language": "lean",
+      "code_loc": 278,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/Arithmetic.lean",
+      "language": "lean",
+      "code_loc": 47,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/Compress.lean",
+      "language": "lean",
+      "code_loc": 33,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/Constants.lean",
+      "language": "lean",
+      "code_loc": 65,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/Ntt.lean",
+      "language": "lean",
+      "code_loc": 49,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SecuritySpec.lean",
+      "language": "lean",
+      "code_loc": 72,
+      "boundary_loc": 72,
+      "forbidden_loc": 0,
+      "tier1_spec_file": true
+    },
+    {
+      "file": "LibcruxCodeCert/Spec/SerializeAndCt.lean",
+      "language": "lean",
+      "code_loc": 66,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "harness/src/lib.rs",
+      "language": "rust",
+      "code_loc": 98,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    },
+    {
+      "file": "harness/tests/differential_and_bugs.rs",
+      "language": "rust",
+      "code_loc": 270,
+      "boundary_loc": 0,
+      "forbidden_loc": 0,
+      "tier1_spec_file": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/constant_time_ops.rs b/libcrux-ml-kem/src/constant_time_ops.rs
+--- a/libcrux-ml-kem/src/constant_time_ops.rs
++++ b/libcrux-ml-kem/src/constant_time_ops.rs
+@@ -173,7 +173,7 @@
+         });
+         #[cfg(hax)]
+         hax_lib::fstar!(r#"assert ((${out}.[ $i ] <: u8) = (mk_u8 0))"#);
+-        let outi = (lhs[i] & mask) | (rhs[i] & !mask);
++        let outi = (lhs[i] & !mask) | (rhs[i] & mask);
+         #[cfg(hax)]
+         hax_lib::fstar!(
+             r#"if ($selector = (mk_u8 0)) then (

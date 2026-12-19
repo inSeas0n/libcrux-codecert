@@ -1,0 +1,22 @@
+{
+  "bug_id": "libcrux-mut-ct-select-inverted-mask",
+  "category": "Mutants",
+  "witness_ct": [
+    7
+  ],
+  "witness_lhs_secret": [
+    170
+  ],
+  "witness_rhs_rejection": [
+    85
+  ],
+  "expected_output": [
+    170
+  ],
+  "mutant_output": [
+    85
+  ],
+  "witness_token": "WITNESS_CT_SELECT_INVERTED_MASK",
+  "patch": "BugInjection/patches/mutants/mutant_ct_select_inverted_mask.diff",
+  "patch_sha256": "ee10585d654a091fbbb5373d1384eb25fb77577fd2588c1517c205c47099fb0c"
+}

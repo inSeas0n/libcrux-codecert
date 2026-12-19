@@ -1,0 +1,16 @@
+{
+  "bug_id": "libcrux-hist-ed223354be-state-bounds",
+  "category": "Historical",
+  "upstream_commit": "ed223354be",
+  "witness_r_coeff": 32767,
+  "witness_error2_coeff": 0,
+  "allowed_r_range": [
+    -3328,
+    3328
+  ],
+  "expected_behavior": "Err(Error::InvalidState)",
+  "mutant_behavior": "Ok(EncapsState) accepting r_as_ntt[0] = 32767",
+  "witness_token": "WITNESS_INCREMENTAL_STATE_OUT_OF_RANGE",
+  "patch": "BugInjection/patches/historical/revert_ed223354be_state_bounds.diff",
+  "patch_sha256": "88d73b4225d3e83475e0ce5d54853cda5dc3e29104da05ffdc3ded8b775e46ac"
+}

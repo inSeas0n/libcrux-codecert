@@ -1,0 +1,45 @@
+# Registry of Historical `cryspen/libcrux` ML-KEM bugs (`BugInjection/Historical/README.md`).
+# Modeled on `google-deepmind/code-verification` `BugInjection/*/bugs.toml`.
+
+[base]
+libcrux_repo = "https://github.com/cryspen/libcrux"
+libcrux_commit = "ba253df469d83ff57f7bf2b94a17547fbb49f862"
+
+[[bug]]
+id = "libcrux-hist-ed223354be-pk2-non-canonical"
+folder = "IncrementalPk2NonCanonical"
+title = "PublicKey2::try_from omits FIPS 203 §7.2 coefficients_below_q modulus check"
+upstream_commit = "ed223354be"
+direction = "revert_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/ind_cca/incremental/types.rs:420-422"
+patch = "BugInjection/patches/historical/revert_ed223354be_pk2_modulus_check.diff"
+patch_sha256 = "f4dd041c247aa140a3ae7fc378a024bdc4225001dba8a2436125746cc5b44878"
+disproof_theorem = "BugInjection.Historical.IncrementalPk2NonCanonical.disproof"
+nonvacuity_theorem = "BugInjection.Historical.IncrementalPk2NonCanonical.nonvacuous"
+witness = "IncrementalPk2NonCanonical/witness.json"
+
+[[bug]]
+id = "libcrux-hist-ed223354be-state-bounds"
+folder = "IncrementalStateOutOfRange"
+title = "EncapsState::try_from_bytes omits i16s_in_range bounds check on r_as_ntt and error2"
+upstream_commit = "ed223354be"
+direction = "revert_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/ind_cca/incremental/types.rs:339-343"
+patch = "BugInjection/patches/historical/revert_ed223354be_state_bounds.diff"
+patch_sha256 = "88d73b4225d3e83475e0ce5d54853cda5dc3e29104da05ffdc3ded8b775e46ac"
+disproof_theorem = "BugInjection.Historical.IncrementalStateOutOfRange.disproof"
+nonvacuity_theorem = "BugInjection.Historical.IncrementalStateOutOfRange.nonvacuous"
+witness = "IncrementalStateOutOfRange/witness.json"
+
+[[bug]]
+id = "libcrux-hist-76d020612c-kp-pk-hash"
+folder = "IncrementalUncheckedPkHash"
+title = "KeyPair::from_bytes omits FIPS 203 §7.3 H(pk2 || seed) == pk1.hash consistency check"
+upstream_commit = "76d020612c"
+direction = "revert_reintroduces_bug"
+source_location = "libcrux-ml-kem/src/ind_cca/incremental/types.rs:607-609"
+patch = "BugInjection/patches/historical/revert_76d020612c_kp_pk_hash.diff"
+patch_sha256 = "6c5f1c868325fe880782ce216e89f7485b40e447b297ac1d8e2139c9b9b8bd2b"
+disproof_theorem = "BugInjection.Historical.IncrementalUncheckedPkHash.disproof"
+nonvacuity_theorem = "BugInjection.Historical.IncrementalUncheckedPkHash.nonvacuous"
+witness = "IncrementalUncheckedPkHash/witness.json"

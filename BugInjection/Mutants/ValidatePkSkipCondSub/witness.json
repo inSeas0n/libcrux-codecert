@@ -1,0 +1,16 @@
+{
+  "bug_id": "libcrux-mut-validate-pk-skip-cond-sub",
+  "category": "Mutants",
+  "witness_bytes": [
+    1,
+    13,
+    0
+  ],
+  "decoded_c0": 3329,
+  "decoded_c1": 0,
+  "clean_validate_pk": false,
+  "mutant_validate_pk": true,
+  "witness_token": "WITNESS_VALIDATE_PK_SKIP_COND_SUB",
+  "patch": "BugInjection/patches/mutants/mutant_validate_pk_skip_cond_sub.diff",
+  "patch_sha256": "1dd1186ae2b62e5bc1c796960cf1d508a21629b9ade3b43af12465644384b1e0"
+}

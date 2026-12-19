@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for cryspen/libcrux ML-KEM"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of the deployed Rust
+    post-quantum ML-KEM implementation `cryspen/libcrux` (`libcrux-ml-kem` crate v0.0.13, pinned
+    read-only at commit `ba253df469d83ff57f7bf2b94a17547fbb49f862`, Apache-2.0, `#![deny(unsafe_code)]`),
+    extending `PQSieveCert` and `RbpfCodeCert` methodology down to concrete FIPS 203 ML-KEM
+    arithmetic, NTT, compression/decompression, serialization, constant-time Fujisaki-Okamoto
+    selection, and incremental encapsulation/decapsulation guards. Proves 23 curated positive
+    soundness, bounds, and bridge theorems (Barrett reduction exact `±31625/±31626` `i16` overflow
+    cliff, Montgomery `65536*r = v - kLow*3329` exact identity, rational-sandwich constant-time
+    `Compress_d` and `Decompress_d` equivalence with FIPS 203 Eq. (4.7)–(4.8), round-trip
+    distortion `<= ceil(q/2^(d+1))`, `PQSieveCert` LWE noise-margin bridge, all 128 bit-reversed
+    `ZETAS_TIMES_MONTGOMERY_R` entries, 7-layer NTT bounds distinguishing actual CBD `eta <= 3`
+    (`24771 <= 28296`) from upstream hax-lax `7` (`31175 > 28296`), `ByteEncode_12`/`ByteDecode_12`
+    bijection and `validate_public_key` modulus-check equivalence, algebraic `ct_inz` and
+    constant-time FO select soundness, and incremental API guard soundness from upstream commits
+    `ed223354be`/`76d020612c`) alongside a `google-deepmind/code-verification`-modeled
+    `BugInjection/` corpus of 9 vulnerabilities with 13 machine-checked `0 sorry` Lean disproofs
+    (3 historical upstream incremental defects + 6 realistic cryptographic/bounds mutants),
+    5 failing Lean negative controls (`neg/`), a `#![forbid(unsafe_code)]` Rust differential and
+    isolated TempDir CVE-reintroduction harness (`harness/` + `scripts/trust_audit.py`), and a
+    Tier-1 human-audit trust boundary strictly <= 5% code LOC. Restated and axiom-pinned in
+    `Challenge.lean` (36 curated theorems, strictly <= {propext, Classical.choice, Quot.sound};
+    0 `sorryAx`, 0 `native_decide`) and independently replayed across 5 Lean 4 kernels
+    (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "94A60"
+    - "68Q60"
+    - "11T71"
+
+sources:
+  - title: "libcrux: The Formally Verified Cryptography Library — libcrux-ml-kem (commit ba253df469d83ff57f7bf2b94a17547fbb49f862, v0.0.13)"
+    authors:
+      - "Cryspen / CE Labs"
+    id: "https://github.com/cryspen/libcrux/tree/ba253df469d83ff57f7bf2b94a17547fbb49f862"
+    type: "software"
+    location: "libcrux-ml-kem/src/vector/portable/{arithmetic,compress,ntt,serialize}.rs, src/{ntt,invert_ntt,sampling,constant_time_ops,ind_cca,ind_cca/incremental/types}.rs"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream Rust ML-KEM implementation verified by LibcruxCodeCert; all 9 security invariants S1-S9 hold on upstream ba253df469 (with a formal specification-tightness observation on hax-lax NTT input bound 7 vs CBD eta <= 3)."
+  - title: "Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), NIST FIPS 203"
+    authors:
+      - "National Institute of Standards and Technology (NIST)"
+    id: "https://doi.org/10.6028/NIST.FIPS.203"
+    type: "other"
+    location: "Sections 4.2.1-4.3 (Compress_d, Decompress_d, ByteEncode_d, ByteDecode_d, NTT, NTT^-1, MultiplyNTTs, K-PKE, ML-KEM)"
+    relationship: "formalizes"
+    author_endorsement: "none"
+  - title: "PQSieveCert: Proof-Carrying Post-Quantum Lattice Sieving, Deterministic SVP, Indefinite-Form LLL, NTRU-HPS Knapsack & Quantum Oblivious LWE / SNARK Insecurity Certifier"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/pqsievecert-frontier"
+    type: "software"
+    location: "Compression-to-LWE noise margin bridge theorem `pqsieve_mlkem_lwe_norm_bridge`"
+    relationship: "extends"
+    license: "MIT"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Architectural and methodological reference for the `BugInjection/` (`Historical/` +
+      `Mutants/` + `Witness.lean` + `NonVacuity.lean` + `Disproof.lean` + `bugs.toml`) and
+      `comparator/` non-vacuity verification pattern. Independent work; not affiliated with
+      Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import `Challenge.lean`,
+      `formalization.yaml` (v0.4), and `comparator.json` convention (arXiv:2611.21749).
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build, `#guard_msgs` exact axiom pinning, 5/5 failing negative
+        controls, 9/9 `BugInjection/` machine-checked disproofs (13 disproof theorems), isolated
+        TempDir Rust CVE-reintroduction harness (`harness/` + `rc trust-audit cve-reintro` +
+        `scripts/trust_audit.py`), and `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + Rust cargo verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0
+    proofs, BugInjection disproofs, negative controls, Rust differential tests, and 5-kernel
+    replays (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`,
+    `con-ron`) were independently machine-checked. Independent research by Jordan D. Endres; not
+    affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google
+    DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 45 positive Pure-Init Lean 4.37.0 modules (`LibcruxCodeCert/`, `BugInjection/`,
+    `Challenge.lean`; 0 `sorry`, 0 Mathlib), 5 failing negative controls (`neg/`), 9 unified Rust
+    diffs (`BugInjection/patches/`), and a `#![forbid(unsafe_code)]` Rust differential harness
+    (`harness/`). `Challenge.lean` restates and axiom-pins all 36 curated headline theorems
+    (23 positive soundness/bounds/bridge theorems + 13 `BugInjection/` disproofs; 2 zero-axiom,
+    34 `[propext, Classical.choice, Quot.sound]`; 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "Challenge.lean"
+  verification_command: "lake build && agy-verify publish-audit --repos libcrux-codecert --check-staging-meta --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "LibcruxCodeCert.Proofs.barrett_reduce_sound"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.barrett_overflow_cliff_at_31626"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.montgomery_exact_identity"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.montgomery_reduce_sound"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.montgomery_multiply_fe_by_fer_sound"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.unsigned_rep_and_cond_sub_sound"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.montgomery_domain_constants_sound"
+      file: "LibcruxCodeCert/Proofs/ArithmeticProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.compress_message_coefficient_exact"
+      file: "LibcruxCodeCert/Proofs/CompressProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.compress_sound"
+      file: "LibcruxCodeCert/Proofs/CompressProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.decompress_sound"
+      file: "LibcruxCodeCert/Proofs/CompressProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.compress_decompress_roundtrip_and_distortion"
+      file: "LibcruxCodeCert/Proofs/CompressProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.pqsieve_mlkem_lwe_norm_bridge"
+      file: "LibcruxCodeCert/Proofs/CompressProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.zetas_table_exact_and_bounded"
+      file: "LibcruxCodeCert/Proofs/NttProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.inv_ntt_butterfly_sound"
+      file: "LibcruxCodeCert/Proofs/NttProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.ntt_multiply_binomials_sound"
+      file: "LibcruxCodeCert/Proofs/NttProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.ntt_7layer_bounds_sound"
+      file: "LibcruxCodeCert/Proofs/NttProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.ntt_core_sound"
+      file: "LibcruxCodeCert/Proofs/NttProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.serialize12_deserialize12_bijection"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.validate_pk_modulus_check_sound"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.rej_sample_triple_sound"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.ct_inz_sound"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.ct_compare_select_sound"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "LibcruxCodeCert.Proofs.incremental_guard_sound"
+      file: "LibcruxCodeCert/Proofs/SerializeAndCtProofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.IncrementalPk2NonCanonical.disproof"
+      file: "BugInjection/Historical/IncrementalPk2NonCanonical/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.IncrementalStateOutOfRange.disproof"
+      file: "BugInjection/Historical/IncrementalStateOutOfRange/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Historical.IncrementalUncheckedPkHash.disproof"
+      file: "BugInjection/Historical/IncrementalUncheckedPkHash/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.BarrettRoundingBiasDrop.disproof"
+      file: "BugInjection/Mutants/BarrettRoundingBiasDrop/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.MontgomeryNegatedQInv.disproof"
+      file: "BugInjection/Mutants/MontgomeryNegatedQInv/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.MontgomeryNegatedQInv.disproof_ntt"
+      file: "BugInjection/Mutants/MontgomeryNegatedQInv/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.CompressRoundingOffByOne.disproof"
+      file: "BugInjection/Mutants/CompressRoundingOffByOne/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.DecompressDropHalfRounding.disproof"
+      file: "BugInjection/Mutants/DecompressDropHalfRounding/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.CtSelectInvertedMask.disproof"
+      file: "BugInjection/Mutants/CtSelectInvertedMask/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.ValidatePkSkipCondSub.disproof"
+      file: "BugInjection/Mutants/ValidatePkSkipCondSub/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Mutants.ValidatePkSkipCondSub.disproof_cond_sub"
+      file: "BugInjection/Mutants/ValidatePkSkipCondSub/Disproof.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_historical_disproofs"
+      file: "BugInjection/Proofs/HistoricalDisproofs.lean"
+      sorry_count: 0
+    - declaration: "BugInjection.Proofs.all_mutant_disproofs"
+      file: "BugInjection/Proofs/MutantDisproofs.lean"
+      sorry_count: 0

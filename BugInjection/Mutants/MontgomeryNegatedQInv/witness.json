@@ -1,0 +1,11 @@
+{
+  "bug_id": "libcrux-mut-montgomery-negated-qinv",
+  "category": "Mutants",
+  "witness_v": 1,
+  "clean_result_mod_q": 169,
+  "mutant_result": -169,
+  "mutant_result_mod_q": 3160,
+  "witness_token": "WITNESS_MONTGOMERY_NEGATED_QINV",
+  "patch": "BugInjection/patches/mutants/mutant_montgomery_negated_qinv.diff",
+  "patch_sha256": "17fa00abc5cb182b4178a64e08074252e4e20512a0b8b9ddf37f836503eff98a"
+}

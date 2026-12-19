@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for cryspen/libcrux ML-KEM",
+  "version": "1.0.0",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Rust",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Rust Cargo + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "ML-KEM",
+    "FIPS 203",
+    "libcrux",
+    "post-quantum cryptography",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "NTT"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification and BugInjection disproof suite for cryspen/libcrux libcrux-ml-kem (commit ba253df469, v0.0.13). Independent research by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

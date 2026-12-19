@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use LibcruxCodeCert or its BugInjection disproof suite, please cite it as below."
+title: "LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for cryspen/libcrux ML-KEM"
+version: "1.0.0"
+date-released: "2026-12-19"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "ML-KEM"
+  - "FIPS 203"
+  - "libcrux"
+  - "post-quantum cryptography"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "NTT"
+  - "constant-time"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of cryspen/libcrux
+  libcrux-ml-kem (commit ba253df469d83ff57f7bf2b94a17547fbb49f862, v0.0.13) featuring 23 positive
+  soundness, bounds, and PQSieveCert bridge theorems, 9 BugInjection vulnerabilities with 13
+  machine-checked 0-sorry Lean disproofs (3 historical upstream incremental defects plus 6 realistic
+  cryptographic/bounds mutants), 5 failing Lean negative controls, a zero-unsafe Rust differential
+  harness, isolated 9/9 CVE-reintroduction verification, a 3.42% Tier-1 human-audit trust boundary
+  (72 / 2,107 LOC; combined Tier-1 + 260 LOC Tier-2 manual model = 15.76%), and 5/5-kernel Palomar
+  paranoid verification across all 36 Challenge.lean theorems. Independent research by Jordan D.
+  Endres with AI assistance from Gemini 4 Neon xHigh; not affiliated with, endorsed by, sponsored by,
+  or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+  Portfolio.

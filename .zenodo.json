@@ -1,0 +1,44 @@
+{
+  "title": "LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for cryspen/libcrux ML-KEM",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-19",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib) real-code formal verification of the deployed Rust post-quantum ML-KEM library <code>cryspen/libcrux</code> (<code>libcrux-ml-kem</code> crate v0.0.13, pinned read-only at commit <code>ba253df469d83ff57f7bf2b94a17547fbb49f862</code>), modeled on the <code>BugInjection/</code> and <code>comparator/</code> non-vacuity verification pattern and extending <code>PQSieveCert</code> and <code>RbpfCodeCert</code> methodology. Proves 23 curated positive soundness, bounds, and <code>PQSieveCert</code> LWE noise-margin bridge theorems (Barrett exact <code>±31625/±31626</code> overflow cliff, Montgomery exact identity, rational-sandwich constant-time FIPS 203 <code>Compress_d</code>/<code>Decompress_d</code>, all 128 <code>ZETAS_TIMES_MONTGOMERY_R</code> entries, 7-layer NTT bounds, 12-bit serialization bijection and modulus validation, algebraic constant-time FO selection, and incremental API guards) alongside 9 <code>BugInjection/</code> vulnerabilities with 13 machine-checked <code>0 sorry</code> Lean disproofs (3 historical upstream incremental defects + 6 realistic cryptographic/bounds mutants), 5 failing Lean negative controls, a <code>#![forbid(unsafe_code)]</code> Rust differential harness, isolated 9/9 TempDir CVE-reintroduction verification, and a 3.42% Tier-1 human-audit trust boundary (72 / 2,107 LOC; combined Tier-1 + 260 LOC Tier-2 manual model = 15.76%). All 36 curated theorems in <code>Challenge.lean</code> pass 5/5 independent Lean 4 kernels (<code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>) with axioms strictly within <code>{propext, Classical.choice, Quot.sound}</code>.</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all formal proofs, disproofs, and Rust checks were independently machine-verified. Not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/witnesses CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "ML-KEM",
+    "FIPS 203",
+    "libcrux",
+    "post-quantum cryptography",
+    "Rust",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "NTT",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/inSeas0n/pqsievecert-frontier",
+      "relation": "continues",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.6028/NIST.FIPS.203",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

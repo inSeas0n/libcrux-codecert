@@ -1,0 +1,11 @@
+{
+  "bug_id": "libcrux-mut-decompress-drop-rounding",
+  "category": "Mutants",
+  "witness_d": 4,
+  "witness_y": 8,
+  "fips_spec_output": 1665,
+  "mutant_output": 1664,
+  "witness_token": "WITNESS_DECOMPRESS_DROP_ROUNDING",
+  "patch": "BugInjection/patches/mutants/mutant_decompress_drop_rounding.diff",
+  "patch_sha256": "cca782a455d55eaf6463fd4fa521383a0c30ceece1ead7c50b99e1c8821aafea"
+}

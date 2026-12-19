@@ -1,0 +1,13 @@
+{
+  "bug_id": "libcrux-mut-compress-rounding-off-by-one",
+  "category": "Mutants",
+  "witness_d": 4,
+  "witness_fe": 104,
+  "fips_spec_output": 0,
+  "mutant_output": 1,
+  "unique_failures_out_of_3329": 1,
+  "witness_token": "WITNESS_COMPRESS_ROUNDING_OFF_BY_ONE",
+  "upstream_unit_test_token": "bits 4, fe 104",
+  "patch": "BugInjection/patches/mutants/mutant_compress_rounding_off_by_one.diff",
+  "patch_sha256": "f4bd70788e7dd0051c6538833823586a6bcfd703b33f70888f497470e14277fb"
+}

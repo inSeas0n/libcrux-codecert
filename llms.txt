@@ -1,0 +1,23 @@
+# LibcruxCodeCert — Real-Code Formal Verification of cryspen/libcrux ML-KEM
+> Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorry) real-code verification & BugInjection suite for cryspen/libcrux libcrux-ml-kem@ba253df469 (v0.0.13).
+> Author: Jordan D. Endres (Independent Researcher, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI assistance: Gemini 4 Neon xHigh. Independent research; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+## Verified Metrics
+- Lean 4.37.0 build: 45 positive modules (97/97 Lake jobs, 60 theorems total = 38 in LibcruxCodeCert/ + 22 in BugInjection/, 0 sorry, 0 Mathlib)
+- Challenge.lean headline theorems: 36 (23 positive + 13 BugInjection disproofs)
+- Axioms: <= {propext, Classical.choice, Quot.sound} (2 zero-axiom, 34 standard; 0 sorryAx, 0 native_decide)
+- Kernels passed: 5/5 (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- BugInjection: 9/9 vulnerabilities (3 Historical + 6 Mutants), 13/13 Lean disproofs, 9/9 PASS_BUG_CAUGHT in isolated TempDir (`live_repo_unchanged = true`)
+- Upstream verdict: 0 unpatched live security vulnerabilities across S1-S9 (1 spec-tightness note: hax-lax NTT bound 7 -> 31,175 > 28,296 vs CBD eta<=3 -> 24,771 <= 28,296)
+- Zero-unsafe Rust harness: 11/11 tests pass (`#![forbid(unsafe_code)]`, ML-KEM-512/768/1024 + incremental + NTT annihilator + sk < 3329)
+- Tier-1 trust boundary: 3.4172% (72 / 2,107 LOC <= 5.00%; 0 unsafe Rust, 0 forbidden Lean; packet 2,588 B <= 8 KiB; combined Tier-1 + 260 LOC Tier-2 model = 15.76%)
+- Negative controls & notebook: 5/5 `neg/` fail (rc=1); 37 verified receipts deposited (2/2 unverified rejected), scoped digest 3,515 B (6,061 B raw <= 6,144 B)
+
+## Key Files
+- Challenge.lean: Palomar minimal-import restatement (S1-S9 by rfl) & 36 #guard_msgs axiom pins
+- LibcruxCodeCert/Spec/SecuritySpec.lean: Tier-1 security specs (S1-S9, 72 LOC)
+- BugInjection/README.md: 9-bug Historical + Mutants non-vacuity and disproof suite
+- docs/REPORT.md: Technical report with verified FIPS 203, Kyber, hax, FO, Montgomery & Barrett refs
+- docs/TRUSTED_BASE.md: Tier-1 + Tier-2 TCB and line-anchored Rust-to-Lean mapping
+- scripts/trust_audit.py: Trust-boundary scanner, isolated CVE-reintro gate & hard-negative tests
+- comparator.json & formalization.yaml: Palomar 5-kernel manifest and v0.4 metadata

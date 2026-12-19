@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/vector/portable/compress.rs b/libcrux-ml-kem/src/vector/portable/compress.rs
+--- a/libcrux-ml-kem/src/vector/portable/compress.rs
++++ b/libcrux-ml-kem/src/vector/portable/compress.rs
+@@ -346,7 +346,7 @@
+             v ($decompressed <<! mk_i32 1) + v (mk_i32 1 <<! $COEFFICIENT_BITS))"
+         );
+ 
+-        decompressed = (decompressed << 1) + (1i32 << COEFFICIENT_BITS);
++        decompressed = decompressed << 1;
+ 
+         #[cfg(hax)]
+         hax_lib::fstar!(

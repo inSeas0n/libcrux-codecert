@@ -1,0 +1,26 @@
+{
+  "schema": "connectome.conference.digest.v1",
+  "ok": true,
+  "verdict": "DIGEST_EXPORTED",
+  "campaign_id": "libcrux-codecert",
+  "max_bytes": 6144,
+  "digest_bytes": 3515,
+  "truncated": true,
+  "verified_total": 37,
+  "verified_included": 16,
+  "graveyard_total": 81,
+  "graveyard_included": 0,
+  "formal_dead_ends_total": 146,
+  "formal_dead_ends_included": 0,
+  "rendered": "# Virtual Conference Digest: libcrux-codecert\nverified=16/37 (campaign-scoped; global workspace graveyard/dead-ends redacted)\n\n## Verified Entries\n- [exact_test_pass] cve_reintro_9_of_9_caught_isolated (Gemini 4 Neon xHigh, vnb_f4912a09): All 9/9 Historical (H1-H3) and Mutant (M1-M6) unified Rust patches against cryspen/libcrux@ba253df469 caught in isolated TemporaryDirecto...\n- [lean_kernel] BugInjection.Proofs.all_mutant_disproofs (Gemini 4 Neon xHigh, vnb_7e1e71c7): Combined machine-checked conjunction of all 8 mutant disproof theorems across M1-M6\n- [lean_kernel] BugInjection.Proofs.all_historical_disproofs (Gemini 4 Neon xHigh, vnb_89aa207c): Combined machine-checked conjunction of all 3 historical upstream incremental disproofs (H1-H3)\n- [lean_kernel] BugInjection.Mutants.ValidatePkSkipCondSub.disproof_cond_sub (Gemini 4 Neon xHigh, vnb_a7771004): Disproof of S3 (UnsignedRepSound) when replacing cond_subtract_3329 with identity (witness x = 3329)\n- [lean_kernel] BugInjection.Mutants.DecompressDropHalfRounding.disproof (Gemini 4 Neon xHigh, vnb_1151445d): Disproof of S5 when dropping +(1 << d) in decompress_ciphertext_coefficient (witness d=4, y=8 -> 1664 != 1665)\n- [lean_kernel] BugInjection.Mutants.CtSelectInvertedMask.disproof (Gemini 4 Neon xHigh, vnb_75ac366b): Disproof of S8 when swapping mask/!mask in select_ct (witness equal ciphertexts select rejection secret)\n- [lean_kernel] BugInjection.Mutants.ValidatePkSkipCondSub.disproof (Gemini 4 Neon xHigh, vnb_87dc8ebe): Disproof of S7 when skipping cond_subtract_3329 in deserialize_to_reduced_ring_element (witness c0 = 3329 accepted)\n- [lean_kernel] BugInjection.Mutants.CompressRoundingOffByOne.disproof (Gemini 4 Neon xHigh, vnb_b9f0d2fb): Zero-axiom disproof of S4 when mutating +1664 -> +1665 in compress_ciphertext_coefficient (unique 1-in-3329 witness d=4, fe=104)\n- [lean_kernel] BugInjection.Mutants.MontgomeryNegatedQInv.disproof (Gemini 4 Neon xHigh, vnb_461518e5): Disproof of S2 when negating q^-1 mod 2^16 (62209 -> 3327) in montgomery_reduce_element (witness v = 1)\n- [lean_kernel] BugInjection.Mutants.MontgomeryNegatedQInv.disproof_ntt (Gemini 4 Neon xHigh, vnb_b0abc7c7): Disproof of S6 (NttCoreSound) under negated Montgomery q^-1 (62209 -> 3327)\n- [lean_kernel] BugInjection.Mutants.BarrettRoundingBiasDrop.disproof (Gemini 4 Neon xHigh, vnb_b4dfbdc8): Disproof of S1 when dropping +(BARRETT_R >> 1) in barrett_reduce_element (witness v = -3329 -> +3329)\n- [lean_kernel] BugInjection.Historical.IncrementalStateOutOfRange.disproof (Gemini 4 Neon xHigh, vnb_01551d5f): Disproof of S9 when reverting ed223354be EncapsState bounds check (witness r_as_ntt[0] = 32767)\n- [lean_kernel] BugInjection.Historical.IncrementalUncheckedPkHash.disproof (Gemini 4 Neon xHigh, vnb_8f253f96): Disproof of S9 when reverting 76d020612c KeyPair pk1.hash check (witness hash 0 vs 1)\n- [lean_kernel] BugInjection.Historical.IncrementalPk2NonCanonical.disproof (Gemini 4 Neon xHigh, vnb_ff160521): Disproof of S9 when reverting ed223354be pk2 modulus check (witness c0 = 3329)\n- [lean_kernel] LibcruxCodeCert.Proofs.ct_compare_select_sound (Gemini 4 Neon xHigh, vnb_47af5c1b): CtFoSelectSound: constant-time Fujisaki-Okamoto ciphertext compare-and-select returns lhsS iff lhsC = rhsC else rhsS\n- [lean_kernel] LibcruxCodeCert.Proofs.incremental_guard_sound (Gemini 4 Neon xHigh, vnb_67ca74a0): IncrementalGuardSound: upstream ed223354be/76d020612c guards enforce pk2 < q, |sk| <= 3328, 0 <= A <= 3328, pk hash match, and state bounds\n",
+  "sources_present": {
+    "verified_notebook": true,
+    "graveyard_exact": true,
+    "failure_memory": true
+  },
+  "generated_utc": "2026-12-19T23:01:39Z",
+  "warnings": [],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "global_telemetry_redacted": true
+}

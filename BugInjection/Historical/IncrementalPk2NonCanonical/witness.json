@@ -1,0 +1,20 @@
+{
+  "bug_id": "libcrux-hist-ed223354be-pk2-non-canonical",
+  "category": "Historical",
+  "upstream_commit": "ed223354be",
+  "witness_pk2_triple": [
+    1,
+    13,
+    0
+  ],
+  "decoded_coefficients": [
+    3329,
+    0
+  ],
+  "field_modulus_q": 3329,
+  "expected_behavior": "Err(Error::InvalidPublicKey)",
+  "mutant_behavior": "Ok(PublicKey2) accepting c0 = 3329 >= q",
+  "witness_token": "WITNESS_INCREMENTAL_PK2_NON_CANONICAL",
+  "patch": "BugInjection/patches/historical/revert_ed223354be_pk2_modulus_check.diff",
+  "patch_sha256": "f4dd041c247aa140a3ae7fc378a024bdc4225001dba8a2436125746cc5b44878"
+}

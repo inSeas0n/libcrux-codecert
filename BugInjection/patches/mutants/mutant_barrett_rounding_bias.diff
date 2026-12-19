@@ -1,0 +1,12 @@
+diff --git a/libcrux-ml-kem/src/vector/portable/arithmetic.rs b/libcrux-ml-kem/src/vector/portable/arithmetic.rs
+--- a/libcrux-ml-kem/src/vector/portable/arithmetic.rs
++++ b/libcrux-ml-kem/src/vector/portable/arithmetic.rs
+@@ -261,7 +261,7 @@
+ #[cfg_attr(hax, hax_lib::ensures(|result| fstar!(r#"Spec.Utils.is_i16b 3328 result /\
+                 v result % 3329 == v value % 3329"#)))]
+ pub(crate) fn barrett_reduce_element(value: FieldElement) -> FieldElement {
+-    let t = (value.as_i32() * BARRETT_MULTIPLIER) + (BARRETT_R >> 1);
++    let t = value.as_i32() * BARRETT_MULTIPLIER;
+     #[cfg(hax)]
+     hax_lib::fstar!(
+         r#"
