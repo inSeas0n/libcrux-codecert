@@ -10,6 +10,13 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification](https://jordanendres.com/systems) · Related: [`zklut-frontier`](https://github.com/inSeas0n/zklut-frontier) · [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [Agent Index](llms.txt) · [Security](SECURITY.md)
 <!-- fleet:constellation:end -->
 
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25445364"><img alt="DOI 10.5281/zenodo.25445364" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25445364-0F766E"></a>
+  <img alt="Palomar 5/5 Kernels" src="https://img.shields.io/badge/Palomar-5%2F5_Kernels-00A859">
+  <img alt="Lean 4.37.0 Pure-Init" src="https://img.shields.io/badge/Lean_4.37.0-60_Thms_%C2%B7_0_sorry-1A73E8">
+  <img alt="License MIT" src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-D97706">
+</p>
+
 # LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for `cryspen/libcrux` ML-KEM
 
 Pure-`Init` Lean 4 (`v4.37.0`, `0` Mathlib, `0 sorry`) real-code formal verification of the

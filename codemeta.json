@@ -10,6 +10,9 @@
     "https://spdx.org/licenses/CC0-1.0",
     "https://spdx.org/licenses/CC-BY-4.0"
   ],
+  "codeRepository": "https://github.com/inSeas0n/libcrux-codecert",
+  "identifier": "https://doi.org/10.5281/zenodo.25445364",
+  "sameAs": "https://doi.org/10.5281/zenodo.25445363",
   "url": "https://jordanendres.com",
   "programmingLanguage": [
     "Lean 4",
