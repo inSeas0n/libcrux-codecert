@@ -7,7 +7,7 @@
 </p>
 
 <!-- fleet:constellation:start -->
-> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification & Silicon](https://jordanendres.com/systems) · Related: [`pqsievecert-frontier`](https://github.com/inSeas0n/pqsievecert-frontier) · [`rbpf-codecert`](https://jordanendres.com/systems) · [Agent Index](llms.txt) · [Security Policy](SECURITY.md)
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal Verification](https://jordanendres.com/systems) · Related: [`zklut-frontier`](https://github.com/inSeas0n/zklut-frontier) · [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [Agent Index](llms.txt) · [Security](SECURITY.md)
 <!-- fleet:constellation:end -->
 
 # LibcruxCodeCert: Real-Code Formal Verification & Bug-Injection Disproof Suite for `cryspen/libcrux` ML-KEM
@@ -28,15 +28,15 @@ convention (`arXiv:2611.21749`).
 
 ## Key Verified Results
 
-| Gate | Measured Result | Verification Command / Artifact |
+| Gate | Measured Result | Artifact |
 |---|---|---|
-| **Lean 4.37.0 Positive + Disproof Build** | **97 / 97** Lake jobs (`45` positive `.lean` modules, `60` theorems total = `38` in `LibcruxCodeCert/` + `22` in `BugInjection/`, `0` errors, `0` warnings, `0 sorry`) | `lake build` |
-| **Palomar `Challenge.lean` 5-Kernel Replay** | **5 / 5 kernels** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), **36 / 36** curated theorems, axioms `<= {propext, Classical.choice, Quot.sound}` (`2` zero-axiom, `34` standard) | [`comparator.json`](comparator.json) · [`Challenge.lean`](Challenge.lean) |
-| **Machine-Checked `BugInjection/` Disproofs** | **9 / 9 vulnerabilities** (**13** `0 sorry` disproof theorems): **3** Historical incremental reverts (`ed223354be`/`76d020612c`) + **6** cryptographic/bounds Mutants (`M1`–`M6`) | [`BugInjection/README.md`](BugInjection/README.md) |
-| **Isolated Rust CVE-Reintroduction Gate** | **9 / 9 `PASS_BUG_CAUGHT`** in disposable `TemporaryDirectory()` via both `rc trust-audit cve-reintro` and `scripts/trust_audit.py` (`live_repo_unchanged = true`) | [`artifacts/cve_reintro_report.json`](artifacts/cve_reintro_report.json) |
-| **Zero-Unsafe Rust Differential Harness** | **11 / 11 tests pass** (`#![forbid(unsafe_code)]`, ML-KEM-512/768/1024 + incremental + NTT-domain `Decompress_10` annihilator + intrinsic `sk < 3329` canonicality) | [`harness/tests/differential_and_bugs.rs`](harness/tests/differential_and_bugs.rs) |
-| **Tier-1 Human-Audit Trust Boundary** | **`3.4172%`** (`72 / 2,107` code LOC `<= 5.00%`: `72` LOC `SecuritySpec.lean`, `0` Rust `unsafe`, `0` forbidden Lean; `2,588 B <= 8 KiB` review packet; combined Tier-1 + `260` LOC Tier-2 manual model = `15.76%`) | [`artifacts/human_review_packet.md`](artifacts/human_review_packet.md) |
-| **Failing Negative Controls & Conference Notebook** | **5 / 5** `neg/` controls fail Lean elaboration (`rc = 1`); **37** verified entries deposited (`2 / 2` unverified controls rejected with `REJECT_UNVERIFIED_CLAIM`; `3,515 B` scoped / `6,061 B` raw digest) | [`neg/`](neg/) · [`artifacts/conference_deposit_summary.json`](artifacts/conference_deposit_summary.json) |
+| **Lean 4.37.0 Positive + Disproof Build** | **97 / 97** Lake jobs (`45` positive modules, `60` thms: `38` positive + `22` disproofs, `0 sorry`) | `lake build` |
+| **Palomar `Challenge.lean` 5-Kernel Replay** | **5 / 5 kernels** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), **36 / 36** curated thms (`2` zero-axiom, `34` standard) | [`comparator.json`](comparator.json) · [`Challenge.lean`](Challenge.lean) |
+| **Machine-Checked `BugInjection/` Disproofs** | **9 / 9 vulnerabilities** (**13** `0 sorry` disproofs): **3** Historical incremental reverts + **6** cryptographic/bounds Mutants (`M1`–`M6`) | [`BugInjection/README.md`](BugInjection/README.md) |
+| **Isolated Rust CVE-Reintroduction Gate** | **9 / 9 `PASS_BUG_CAUGHT`** in disposable `TemporaryDirectory()` (`live_repo_unchanged = true`) | [`cve_reintro_report.json`](artifacts/cve_reintro_report.json) |
+| **Zero-Unsafe Rust Differential Harness** | **11 / 11 pass** (`#![forbid(unsafe_code)]`, ML-KEM-512/768/1024 + incremental + NTT `Decompress_10` annihilator + `sk < 3329`) | [`differential_and_bugs.rs`](harness/tests/differential_and_bugs.rs) |
+| **Tier-1 Human-Audit Trust Boundary** | **`3.4172%`** (`72 / 2,107` LOC `<= 5.00%`: `SecuritySpec.lean`, `0` Rust `unsafe`, `0` forbidden Lean; Tier-1 + Tier-2 = `15.76%`) | [`human_review_packet.md`](artifacts/human_review_packet.md) |
+| **Negative Controls & Conference Notebook** | **5 / 5** `neg/` controls fail elaboration (`rc = 1`); **37** verified deposits (`2 / 2` unverified rejected) | [`neg/`](neg/) · [`conference_deposit_summary.json`](artifacts/conference_deposit_summary.json) |
 
 ## Repository Structure
 
